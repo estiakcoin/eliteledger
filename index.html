@@ -14,31 +14,34 @@ body{font-family:'Inter',-apple-system,sans-serif;min-height:100vh;background:ra
 
 /* ── TOPBAR ── */
 #topbar{position:sticky;top:0;z-index:300;background:rgba(10,8,30,.92);backdrop-filter:blur(40px) saturate(180%);-webkit-backdrop-filter:blur(40px) saturate(180%);border-bottom:1px solid rgba(255,255,255,.10);box-shadow:0 4px 24px rgba(0,0,0,.4);width:100%;}
-.tb-top{padding:max(calc(env(safe-area-inset-top,0px)+8px),16px) 12px 0;}
-.tb-row1{height:48px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
-.brand{font-size:18px;font-weight:800;letter-spacing:-1px;color:#fff;text-decoration:none;display:flex;align-items:center;gap:6px;flex-shrink:0;}
-.brand-dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#818cf8,#c084fc);}
-.tb-r{display:flex;align-items:center;gap:6px;flex-shrink:0;}
-.u-pill{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:4px 10px 4px 4px;border-radius:40px;max-width:140px;}
-.u-av{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0;}
-.u-name{font-size:12px;font-weight:600;color:rgba(255,255,255,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.u-role-badge{font-size:9px;padding:1px 7px;border-radius:20px;font-weight:700;flex-shrink:0;}
-.u-role-badge.admin{background:rgba(165,180,252,.15);color:#a5b4fc;border:1px solid rgba(165,180,252,.25);}
-.u-role-badge.user{background:rgba(52,211,153,.1);color:#34d399;border:1px solid rgba(52,211,153,.2);}
-/* Logout */
-.lb{height:32px;border-radius:9px;cursor:pointer;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.18);color:#f87171;display:flex;align-items:center;justify-content:center;gap:5px;font-size:11px;font-weight:600;padding:0 10px;transition:background .15s;white-space:nowrap;}
-.lb:hover{background:rgba(239,68,68,.18);}
-.lb i{font-size:12px;}
 
-/* ── NAV BAR ── */
-.nav-bar{display:flex;align-items:center;gap:2px;padding:8px 8px 10px;overflow-x:auto;scrollbar-width:none;}
+/* Row 1: brand + user info */
+.tb-row1{height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 14px;padding-top:max(env(safe-area-inset-top,0px),0px);}
+.brand{font-size:17px;font-weight:800;letter-spacing:-1px;color:#fff;text-decoration:none;display:flex;align-items:center;gap:5px;flex-shrink:0;}
+.brand-dot{width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#818cf8,#c084fc);}
+
+/* top-right user chip */
+.tb-user-chip{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:40px;padding:4px 10px 4px 5px;flex-shrink:0;}
+.u-av{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0;}
+.u-name{font-size:12px;font-weight:700;color:rgba(255,255,255,.88);white-space:nowrap;max-width:80px;overflow:hidden;text-overflow:ellipsis;}
+.u-role-badge{font-size:9px;padding:2px 7px;border-radius:20px;font-weight:700;flex-shrink:0;white-space:nowrap;}
+.u-role-badge.admin{background:rgba(165,180,252,.15);color:#a5b4fc;border:1px solid rgba(165,180,252,.3);}
+.u-role-badge.user{background:rgba(52,211,153,.1);color:#34d399;border:1px solid rgba(52,211,153,.25);}
+
+/* ── NAV BAR — single row, all items + logout at end ── */
+.nav-bar{display:flex;align-items:center;gap:1px;padding:5px 6px 8px;overflow-x:auto;scrollbar-width:none;}
 .nav-bar::-webkit-scrollbar{display:none;}
-.nav-btn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 8px;border:none;background:transparent;color:rgba(255,255,255,.38);font-size:9px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;cursor:pointer;border-radius:10px;transition:all .15s;font-family:'Inter',sans-serif;flex-shrink:0;min-width:50px;}
-.nav-btn i{font-size:15px;transition:all .15s;}
+.nav-btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 6px;border:none;background:transparent;color:rgba(255,255,255,.38);font-size:8px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;cursor:pointer;border-radius:10px;transition:all .15s;font-family:'Inter',sans-serif;flex-shrink:0;min-width:44px;}
+.nav-btn i{font-size:13px;transition:all .15s;}
 .nav-btn.active{background:rgba(99,102,241,.18);color:#a5b4fc;border:1px solid rgba(99,102,241,.3);}
 .nav-btn.active i{color:#818cf8;filter:drop-shadow(0 0 6px #6366f1);}
 .nav-btn:hover:not(.active){background:rgba(255,255,255,.06);color:rgba(255,255,255,.6);}
-.nav-admin-only{display:none;}
+/* separator */
+.nav-sep{width:1px;height:26px;background:rgba(255,255,255,.1);flex-shrink:0;margin:0 3px;}
+/* logout in nav */
+.nav-logout{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 6px;border:1px solid rgba(239,68,68,.2);background:rgba(239,68,68,.07);color:#f87171;font-size:8px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;cursor:pointer;border-radius:10px;transition:all .15s;font-family:'Inter',sans-serif;flex-shrink:0;min-width:44px;}
+.nav-logout i{font-size:13px;}
+.nav-logout:hover{background:rgba(239,68,68,.18);color:#fca5a5;border-color:rgba(239,68,68,.4);}
 
 /* ── READ-ONLY BANNER ── */
 .readonly-banner{display:flex;align-items:center;gap:8px;background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.18);border-radius:12px;padding:9px 14px;margin-bottom:12px;font-size:11px;color:rgba(253,230,138,.7);font-weight:500;}
@@ -266,7 +269,7 @@ select.inp option{background:#1a1060;color:#e8eaf6;}
 .empty{text-align:center;padding:40px 20px;color:rgba(255,255,255,.25);font-size:13px;}
 @keyframes glowPulse{0%,100%{filter:drop-shadow(0 0 4px currentColor)}50%{filter:drop-shadow(0 0 10px currentColor)}}
 
-/* ── MODAL (logout confirm) ── */
+/* ── MODAL ── */
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);z-index:500;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .22s;}
 .overlay.open{opacity:1;pointer-events:all;}
 .modal{background:rgba(20,16,50,.95);backdrop-filter:blur(44px) saturate(180%);-webkit-backdrop-filter:blur(44px) saturate(180%);border:1px solid rgba(255,255,255,.2);border-radius:26px 26px 0 0;padding:20px 16px 28px;width:100%;max-width:520px;transform:translateY(100%);transition:transform .3s cubic-bezier(.32,1.1,.64,1);max-height:90vh;overflow-y:auto;box-shadow:0 -10px 40px rgba(0,0,0,.5);}
@@ -281,6 +284,10 @@ select.inp option{background:#1a1060;color:#e8eaf6;}
 #loadingOverlay.hide{opacity:0;pointer-events:none;}
 .load-icon{font-size:40px;animation:glowPulse 1.5s ease-in-out infinite;}
 .load-txt{font-size:14px;font-weight:500;color:rgba(165,180,252,.65);letter-spacing:.5px;}
+
+/* ── USERS VIEW LOCKED STATE ── */
+.view-locked-banner{display:flex;align-items:center;gap:10px;background:rgba(99,102,241,.07);border:1px solid rgba(99,102,241,.2);border-radius:14px;padding:12px 16px;margin-bottom:16px;font-size:12px;color:rgba(165,180,252,.75);font-weight:500;}
+.view-locked-banner i{color:#818cf8;font-size:16px;flex-shrink:0;}
 </style>
 </head>
 <body>
@@ -295,22 +302,16 @@ select.inp option{background:#1a1060;color:#e8eaf6;}
 
 <!-- ══ TOPBAR ══ -->
 <div id="topbar">
-  <div class="tb-top">
-    <div class="tb-row1">
-      <div class="brand"><div class="brand-dot"></div>Premium<span style="color:#a5b4fc">Ledger</span></div>
-      <div class="tb-r">
-        <div class="u-pill">
-          <div class="u-av" id="tb-av">A</div>
-          <div class="u-name" id="tb-name">Admin</div>
-        </div>
-        <div class="u-role-badge admin" id="tb-role-badge">admin</div>
-        <div class="lb" onclick="confirmLogout()">
-          <i class="fa-solid fa-right-from-bracket"></i> লগআউট
-        </div>
-      </div>
+  <!-- Row 1: Brand + User chip -->
+  <div class="tb-row1">
+    <div class="brand"><div class="brand-dot"></div>Premium<span style="color:#a5b4fc">Ledger</span></div>
+    <div class="tb-user-chip">
+      <div class="u-av" id="tb-av">A</div>
+      <div class="u-name" id="tb-name">Admin</div>
+      <div class="u-role-badge admin" id="tb-role-badge">admin</div>
     </div>
   </div>
-  <!-- NAV -->
+  <!-- Row 2: Nav (all pages + users + logout) — সব বাটন একই রোতে -->
   <nav class="nav-bar" id="navBar">
     <button class="nav-btn active" data-view="dashboard" onclick="navTo('dashboard',this)">
       <i class="fa-solid fa-chart-pie"></i>ড্যাশবোর্ড
@@ -324,8 +325,13 @@ select.inp option{background:#1a1060;color:#e8eaf6;}
     <button class="nav-btn" data-view="transactions" onclick="navTo('transactions',this)">
       <i class="fa-solid fa-clock-rotate-left"></i>লেনদেন
     </button>
-    <button class="nav-btn nav-admin-only" data-view="users" onclick="navTo('users',this)">
+    <!-- ✅ ইউজার বাটন — সবার জন্য দৃশ্যমান, admin-only ক্লাস নেই -->
+    <button class="nav-btn" data-view="users" onclick="navTo('users',this)">
       <i class="fa-solid fa-users"></i>ইউজার
+    </button>
+    <div class="nav-sep"></div>
+    <button class="nav-logout" onclick="confirmLogout()">
+      <i class="fa-solid fa-right-from-bracket"></i>লগআউট
     </button>
   </nav>
 </div>
@@ -405,7 +411,6 @@ select.inp option{background:#1a1060;color:#e8eaf6;}
     <button class="ftab" onclick="setFPeriod('month',this)">মাস</button>
     <button class="ftab" onclick="setFPeriod('year',this)">বছর</button>
   </div>
-  <!-- Admin only: add form -->
   <div class="card" id="f-addForm" style="display:none;margin-bottom:12px;padding:15px;">
     <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.32);margin-bottom:14px;">নতুন লেনদেন যোগ করুন</div>
     <div class="fld">
@@ -465,7 +470,6 @@ select.inp option{background:#1a1060;color:#e8eaf6;}
     <button class="ftab" onclick="setCoinPeriod('month',this)">মাস</button>
     <button class="ftab" onclick="setCoinPeriod('year',this)">বছর</button>
   </div>
-  <!-- Admin: বণ্টন ফর্ম -->
   <div class="coin-form-card" id="c-addForm" style="display:none;">
     <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.32);margin-bottom:14px;">কয়েন লেনদেন যোগ করুন</div>
     <div class="coin-dir-btns">
@@ -484,14 +488,12 @@ select.inp option{background:#1a1060;color:#e8eaf6;}
     <div class="fld"><label>নোট (ঐচ্ছিক)</label><input class="inp" type="text" id="c-note" placeholder="কারণ..."></div>
     <button class="btn btn-go btn-full" id="c-distBtn" onclick="distribute()"><i class="fa-solid fa-paper-plane"></i> বণ্টন নিশ্চিত করুন</button>
   </div>
-  <!-- Admin: স্টক -->
   <div class="coin-form-card" id="c-adminForm" style="display:none;">
     <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.32);margin-bottom:14px;">কয়েন স্টক আপডেট</div>
     <div class="fld"><label>পরিমাণ (+ যোগ / - বিয়োগ)</label><input class="inp" type="number" id="c-stockAmt" placeholder="500 বা -100" inputmode="numeric"></div>
     <div class="fld"><label>কারণ</label><input class="inp" type="text" id="c-stockReason" placeholder="কারণ লিখুন..."></div>
     <button class="btn btn-go btn-full" onclick="updateStock()"><i class="fa-solid fa-coins"></i> স্টক আপডেট</button>
   </div>
-  <!-- দুই কলাম -->
   <div class="two-col">
     <div>
       <div class="col-h"><div class="cdot" style="background:#fbbf24;box-shadow:0 0 5px #fbbf24"></div><div class="col-lbl">দেওয়া</div><span class="col-cnt" id="c-giveCnt">0</span></div>
@@ -539,21 +541,32 @@ select.inp option{background:#1a1060;color:#e8eaf6;}
   </div>
 </div>
 
-<!-- ═══ USERS (admin only) ═══ -->
+<!-- ═══ USERS ═══ -->
+<!-- ✅ সব ইউজার দেখতে পারবে — Admin হলে সব ফর্ম, নন-অ্যাডমিনরা শুধু তালিকা দেখবে -->
 <div class="view" id="view-users">
   <div class="page-title">ইউজার ব্যবস্থাপনা</div>
-  <div class="page-sub" style="margin-bottom:16px;">অ্যাকাউন্ট তৈরি ও পরিচালনা</div>
+  <div class="page-sub" style="margin-bottom:12px;">অ্যাকাউন্ট তৈরি ও পরিচালনা</div>
+
+  <!-- নন-অ্যাডমিন ব্যানার -->
+  <div id="u-readonly-banner" class="view-locked-banner" style="display:none;">
+    <i class="fa-solid fa-lock"></i>
+    <span>আপনি শুধুমাত্র ইউজার তালিকা দেখতে পারবেন। ইউজার তৈরি বা মোছার জন্য Admin অনুমতি প্রয়োজন।</span>
+  </div>
+
   <div class="sg" style="margin-bottom:12px;">
     <div class="card"><div class="sb-lbl">মোট ইউজার</div><div class="sb-val" id="u-total" style="color:#a5b4fc">0</div></div>
     <div class="card"><div class="sb-lbl">Admin</div><div class="sb-val" id="u-admins" style="color:#a5b4fc">0</div></div>
   </div>
-  <div class="card" style="padding:15px;margin-bottom:12px;">
+
+  <!-- শুধু Admin দেখবে: নতুন ইউজার তৈরি ফর্ম -->
+  <div class="card" id="u-createForm" style="display:none;padding:15px;margin-bottom:12px;">
     <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.32);margin-bottom:14px;">নতুন ইউজার তৈরি</div>
     <div class="fld"><label>Username</label><input class="inp" type="text" id="u-newName" placeholder="username..."></div>
     <div class="fld"><label>Password</label><input class="inp" type="password" id="u-newPass" placeholder="password..."></div>
     <div class="fld"><label>Role</label><select class="inp" id="u-newRole"><option value="user">User</option><option value="admin">Admin</option></select></div>
     <button class="btn btn-p" id="u-createBtn" onclick="createUser()"><i class="fa-solid fa-user-plus"></i> ইউজার তৈরি করুন</button>
   </div>
+
   <div class="card" style="padding:15px;">
     <div class="sec-h">
       <h3><i class="fa-solid fa-users" style="color:#a5b4fc;font-size:11px"></i> সকল ইউজার</h3>
@@ -673,7 +686,7 @@ async function api(action, params) {
 })();
 
 // ══════════════════════════════════════════════════
-//  AUTH GUARD — লগইন না থাকলে login.html এ পাঠাও
+//  AUTH GUARD
 // ══════════════════════════════════════════════════
 (function(){
   try { session = JSON.parse(sessionStorage.getItem("_pls")); } catch(e){}
@@ -697,7 +710,8 @@ function navTo(viewName, btnEl) {
   if (viewName==="financial")    loadFinancial();
   if (viewName==="coin")         loadCoin();
   if (viewName==="transactions") renderTxUsers(allTxUsers);
-  if (viewName==="users" && IS_ADMIN) loadUsers();
+  // ✅ users পেজে গেলে সবার জন্য loadUsers() চলবে
+  if (viewName==="users")        loadUsers();
 }
 
 // ══════════════════════════════════════════════════
@@ -725,20 +739,20 @@ document.addEventListener("DOMContentLoaded", async function() {
     document.getElementById("f-addForm").style.display      = "";
     document.getElementById("c-addForm").style.display      = "";
     document.getElementById("c-adminForm").style.display    = "";
-    document.querySelectorAll(".nav-admin-only").forEach(function(el){el.style.display="";});
+    // Admin-এর জন্য ইউজার তৈরি ফর্ম দেখাও
+    document.getElementById("u-createForm").style.display   = "";
   } else {
-    // User: শুধু দেখার ব্যানার
-    var ids = ["user-readonly-banner","f-readonly-banner","c-readonly-banner"];
+    // নন-অ্যাডমিনদের জন্য readonly ব্যানার
+    var ids = ["user-readonly-banner","f-readonly-banner","c-readonly-banner","u-readonly-banner"];
     ids.forEach(function(id){ var el=document.getElementById(id); if(el) el.style.display="flex"; });
   }
 
-  // Dropdowns (admin শুধু ব্যবহার করে)
+  // Dropdowns (Admin only)
   if (IS_ADMIN) {
     setupDropdown("f-user","f-dd-list","f-dd-icon");
     setupDropdown("c-user","c-dd-list","c-dd-icon");
   }
 
-  // search Enter
   var inp = document.getElementById("tx-searchInp");
   if(inp) inp.addEventListener("keyup", function(e){ if(e.key==="Enter") txSearch(); });
 
@@ -767,7 +781,7 @@ async function checkApiStatus() {
 }
 
 // ══════════════════════════════════════════════════
-//  LOGOUT — confirm modal
+//  LOGOUT
 // ══════════════════════════════════════════════════
 function confirmLogout() {
   document.getElementById("logoutModal").classList.add("open");
@@ -1141,26 +1155,43 @@ async function delCoin(id){
 }
 
 // ══════════════════════════════════════════════════
-//  USERS
+//  USERS — সব ইউজার দেখতে পারবে, Admin শুধু তৈরি/মোছা করতে পারবে
 // ══════════════════════════════════════════════════
 async function loadUsers(){
-  if(!IS_ADMIN) return;
-  var res=await api("getUsers");
-  if(!res.success)return;
-  allUsers=res.users||[];
-  set("u-total",allUsers.length+" জন");
-  set("u-admins",allUsers.filter(function(u){return u.role==="admin";}).length+" জন");
-  var c=document.getElementById("u-list");if(!c)return;
-  c.innerHTML=allUsers.map(function(u){
+  // ✅ Admin ও নন-অ্যাডমিন উভয়ের জন্য কাজ করে
+  var apiAction = IS_ADMIN ? "getUsers" : "getUserList";
+  var res = await api(apiAction);
+  if(!res.success) return;
+
+  var users = IS_ADMIN ? (res.users||[]) : (res.users||[]);
+  allUsers = users;
+
+  set("u-total", users.length+" জন");
+  set("u-admins", users.filter(function(u){return u.role==="admin";}).length+" জন");
+
+  var c=document.getElementById("u-list"); if(!c) return;
+
+  if(!users.length){
+    c.innerHTML='<div class="empty">কোনো ইউজার নেই</div>';
+    return;
+  }
+
+  c.innerHTML=users.map(function(u){
+    var isProtected = u.username.toLowerCase()==="admin";
     return '<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);margin-bottom:7px;">'+
       '<div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0">'+u.username[0].toUpperCase()+'</div>'+
       '<div style="flex:1"><div style="font-size:13px;font-weight:600;color:rgba(255,255,255,.85)">'+esc(u.username)+'</div>'+
       '<div style="font-size:10px;color:'+(u.role==="admin"?"#a5b4fc":"#34d399")+'">'+(u.role==="admin"?"👑 admin":"👤 user")+(u.status==="blocked"?' · <span style="color:#f87171">blocked</span>':'')+'</div></div>'+
-      (u.username.toLowerCase()!=="admin"?
+      // ✅ শুধু Admin দেখবে action বাটন
+      (IS_ADMIN && !isProtected ?
         '<div style="display:flex;gap:6px">'+
-        '<button class="btn btn-gh" style="min-height:30px;padding:5px 11px;font-size:11px;" onclick="toggleBlock(\''+esc(u.username)+'\')">'+(u.status==="blocked"?"🔓":"🔒")+'</button>'+
-        '<button class="btn btn-r" style="min-height:30px;padding:5px 11px;font-size:11px;" onclick="deleteUser(\''+esc(u.username)+'\')"><i class="fa-solid fa-trash"></i></button></div>':
-        '<span style="font-size:10px;color:rgba(255,255,255,.2)">protected</span>')+
+        '<button class="btn btn-gh" style="min-height:30px;padding:5px 11px;font-size:11px;" onclick="toggleBlock(\''+esc(u.username)+'\')">'+  (u.status==="blocked"?"🔓":"🔒")+'</button>'+
+        '<button class="btn btn-r" style="min-height:30px;padding:5px 11px;font-size:11px;" onclick="deleteUser(\''+esc(u.username)+'\')"><i class="fa-solid fa-trash"></i></button></div>' :
+        IS_ADMIN && isProtected ?
+        '<span style="font-size:10px;color:rgba(255,255,255,.2)">protected</span>' :
+        // নন-অ্যাডমিন: শুধু রোল ব্যাজ দেখাও
+        '<span style="font-size:9px;padding:3px 9px;border-radius:20px;font-weight:600;background:'+(u.role==="admin"?"rgba(165,180,252,.12)":"rgba(52,211,153,.08)")+';color:'+(u.role==="admin"?"#a5b4fc":"#34d399")+';border:1px solid '+(u.role==="admin"?"rgba(165,180,252,.25)":"rgba(52,211,153,.2)")+'">'+( u.role==="admin"?"admin":"user")+'</span>'
+      )+
       "</div>";
   }).join("");
 }
